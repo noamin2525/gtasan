@@ -3,165 +3,545 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>גרנד תאפט אוטו: סן אנדריאס - הורדה בחינם</title>
+    <title>NovaPulse Studio | אתר מגניב ומודרני</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        :root {
+            color-scheme: dark;
+        }
+
         body {
-            font-family: 'Courier New', monospace;
+            font-family: 'Rubik', sans-serif;
+            background: radial-gradient(circle at top right, rgba(110, 40, 220, 0.25), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(17, 168, 216, 0.25), transparent 35%),
+                        #04040f;
+            min-height: 100vh;
         }
-        .download-btn:hover {
-            transform: scale(1.05);
+
+        .floating-shape {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(132, 56, 255, 0.85), rgba(25, 226, 196, 0.85));
+            filter: blur(60px);
+            border-radius: 50%;
+            animation: float 18s infinite ease-in-out;
         }
-        .feature-card:hover {
-            transform: scale(1.05);
+
+        .floating-shape:nth-child(2) {
+            animation-delay: 4s;
+            width: 380px;
+            height: 380px;
+            opacity: 0.5;
         }
-        .icon {
-            width: 24px;
-            height: 24px;
-            display: inline-block;
+
+        .floating-shape:nth-child(3) {
+            animation-delay: 9s;
+            width: 460px;
+            height: 460px;
+            opacity: 0.35;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(25px) translateX(-10px); }
+        }
+
+        .glass-card {
+            backdrop-filter: blur(18px);
+            background: linear-gradient(145deg, rgba(19, 22, 41, 0.85), rgba(12, 16, 32, 0.6));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 45px rgba(5, 8, 20, 0.7);
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px);
+        }
+
+        .grid-line {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        .accent-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #a855f7 35%, #f97316 75%, #facc15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-image {
+            background: url('https://images.unsplash.com/photo-1529101091764-c3526daf38fe?auto=format&fit=crop&w=1600&q=80') center/cover;
+        }
+
+        .hero-overlay {
+            background: radial-gradient(circle at top right, rgba(17, 168, 216, 0.25), transparent 55%),
+                        linear-gradient(160deg, rgba(10, 12, 28, 0.85), rgba(10, 12, 28, 0.35));
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, rgba(94, 234, 212, 0.25), rgba(129, 140, 248, 0.25));
+            border: 1px solid rgba(148, 163, 184, 0.4);
+        }
+
+        .testimonials:before {
+            content: "";
+            position: absolute;
+            inset: 1.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .pricing-card {
+            transition: transform 0.35s ease, border 0.35s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .glow-button {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .glow-button:hover {
+            transform: translateY(-2px) scale(1.01);
+        }
+
+        .glow-button:before {
+            content: "";
+            position: absolute;
+            inset: -120%;
+            background: conic-gradient(from 90deg at 50% 50%, rgba(94, 234, 212, 0.6), rgba(129, 140, 248, 0.6), rgba(248, 113, 113, 0.6), rgba(94, 234, 212, 0.6));
+            animation: spin 4s linear infinite;
+        }
+
+        .glow-button > span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .glow-button .inner {
+            position: absolute;
+            inset: 2px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(12, 17, 40, 0.98), rgba(12, 14, 32, 0.85));
+            z-index: 0;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
         }
     </style>
 </head>
-<body class="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-black text-white" dir="rtl">
-    <!-- GTA-Style Header with Blood Red and Gold -->
-    <div class="bg-red-700 py-4 px-6 border-b-4 border-yellow-500 shadow-lg">
-        <div class="max-w-6xl mx-auto flex items-center justify-between">
-            <div class="text-left">
-                <p class="text-yellow-400 font-bold text-lg tracking-wider">גרסה מלאה</p>
-                <p class="text-white text-sm">PC / WINDOWS</p>
+<body class="text-white">
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+        <div class="floating-shape w-64 h-64 -top-20 -left-16"></div>
+        <div class="floating-shape w-80 h-80 top-1/3 -right-10"></div>
+        <div class="floating-shape w-96 h-96 bottom-0 left-1/4"></div>
+        <div class="grid-line absolute inset-0 opacity-40"></div>
+    </div>
+
+    <header class="relative">
+        <nav class="max-w-6xl mx-auto flex items-center justify-between py-6 px-6 lg:px-0">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-900/40">
+                    <span class="text-xl font-black">NP</span>
+                </div>
+                <div>
+                    <p class="text-sm uppercase tracking-[0.4em] text-slate-300">NovaPulse</p>
+                    <h1 class="text-xl font-semibold">Studio</h1>
+                </div>
             </div>
-            <div class="flex items-center space-x-reverse space-x-6">
-                <div class="text-right">
-                    <h1 class="text-3xl font-black text-yellow-400 tracking-widest drop-shadow-lg">
-                        GRAND THEFT AUTO
-                    </h1>
-                    <h2 class="text-xl text-white font-bold tracking-wider mt-1">
-                        SAN ANDREAS
+            <div class="hidden md:flex items-center gap-10 text-sm text-slate-200">
+                <a href="#services" class="hover:text-white transition">שירותים</a>
+                <a href="#projects" class="hover:text-white transition">פרויקטים</a>
+                <a href="#clients" class="hover:text-white transition">לקוחות</a>
+                <a href="#pricing" class="hover:text-white transition">מחירים</a>
+                <a href="#contact" class="hover:text-white transition">צור קשר</a>
+            </div>
+            <button class="glow-button hidden md:inline-flex rounded-full px-6 py-2 text-sm font-medium tracking-wide">
+                <span>בואו נתחיל</span>
+                <span class="inner"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="relative">
+        <section class="max-w-6xl mx-auto px-6 lg:px-0 py-12 md:py-20">
+            <div class="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] items-center">
+                <div class="space-y-8">
+                    <div class="pill inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.3em] text-slate-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        חוויית דיגיטל ששוברת את הקופסה
+                    </div>
+                    <h2 class="text-4xl md:text-6xl font-bold leading-tight">
+                        אנחנו מספרים את הסיפור שלכם דרך <span class="accent-text">חוויות אינטראקטיביות</span>
                     </h2>
-                </div>
-                <div class="w-16 h-16 bg-yellow-400 border-4 border-red-800 flex items-center justify-center">
-                    <span class="text-black text-2xl font-black">GTA</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Main Content with Urban/Gritty Feel -->
-    <div class="max-w-6xl mx-auto px-6 py-8">
-        <!-- Hero Section - Street Style -->
-        <div class="bg-gradient-to-br from-gray-800 to-gray-900 border-4 border-red-700 rounded-lg p-8 mb-8 shadow-2xl">
-            <div class="grid md:grid-cols-2 gap-8 items-center">
-                <div class="md:order-2">
-                    <h1 class="text-5xl font-black text-yellow-400 mb-6 tracking-wider drop-shadow-lg">
-                        גרנד תאפט אוטו: סן אנדריאס
-                    </h1>
-                    <p class="text-gray-300 mb-8 leading-relaxed text-lg">
-                        חזרו לרחובות האלימים של לוס סנטוס, סן פיירו וווגאס במשחק פעולה-הרפתקאות עולם פתוח אגדי זה. 
-                        חווי את הסאגה הפשע האולטימטיבית עם גרפיקה משודרגת ותאימות מלאה למערכות ווינדוס מודרניות.
+                    <p class="text-lg text-slate-300 leading-relaxed">
+                        NovaPulse Studio מביא את האסתטיקה של העתיד אל המותג שלכם. אנחנו משלבים עיצוב נועז, טכנולוגיה אינטליגנטית ותוכן משמעותי כדי לבנות חוויות דיגיטליות שגורמות לאנשים לעצור ולהרגיש.
                     </p>
-                    
-                    <!-- GTA-Style Feature Badges -->
-                    <div class="grid grid-cols-2 gap-4 mb-8">
-                        <div class="flex items-center space-x-reverse space-x-3 bg-red-800 border-2 border-yellow-500 px-4 py-2 rounded">
-                            <svg class="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                            </svg>
-                            <span class="text-white font-bold">משחק מלא</span>
+                    <div class="flex flex-col sm:flex-row items-stretch gap-4">
+                        <button class="glow-button rounded-full px-7 py-3 text-base font-semibold">
+                            <span>קבעו שיחת השראה</span>
+                            <span class="inner"></span>
+                        </button>
+                        <button class="rounded-full px-7 py-3 text-base font-semibold border border-slate-600/70 text-slate-200 hover:border-slate-400 transition">
+                            צפו בתיק העבודות
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm text-slate-300">
+                        <div>
+                            <p class="text-3xl font-semibold text-white">+180</p>
+                            <p>פרויקטים שעברו את הציפיות</p>
                         </div>
-                        <div class="flex items-center space-x-reverse space-x-3 bg-red-800 border-2 border-yellow-500 px-4 py-2 rounded">
-                            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2h4a1 1 0 011 1v1a1 1 0 01-1 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 01-1-1V5a1 1 0 011-1h4z"/>
-                            </svg>
-                            <span class="text-white font-bold">קונטרולר</span>
+                        <div>
+                            <p class="text-3xl font-semibold text-white">+12</p>
+                            <p>שנים של חדשנות</p>
                         </div>
-                        <div class="flex items-center space-x-reverse space-x-3 bg-red-800 border-2 border-yellow-500 px-4 py-2 rounded">
-                            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                            </svg>
-                            <span class="text-white font-bold">אופטימיזציה</span>
+                        <div>
+                            <p class="text-3xl font-semibold text-white">94%</p>
+                            <p>לקוחות חוזרים מרוצים</p>
                         </div>
-                        <div class="flex items-center space-x-reverse space-x-3 bg-red-800 border-2 border-yellow-500 px-4 py-2 rounded">
-                            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                            </svg>
-                            <span class="text-white font-bold">ללא וירוסים</span>
+                        <div>
+                            <p class="text-3xl font-semibold text-white">5.0★</p>
+                            <p>ציון חוויית משתמש ממוצע</p>
                         </div>
                     </div>
-
-                    <!-- GTA-Style Download Button -->
-                    <a
-                        href="https://5c8hk2-my.sharepoint.com/personal/noamaisas_5c8hk2_onmicrosoft_com/_layouts/15/download.aspx?UniqueId=5f540bc4%2D345a%2D4356%2D8b39%2D2d6141079433"
-                        download
-                        class="download-btn bg-gradient-to-r from-red-700 to-red-800 hover:from-red-600 hover:to-red-700 border-4 border-yellow-500 px-10 py-5 rounded font-black text-2xl flex items-center justify-center w-full transition-all duration-200 shadow-lg"
-                    >
-                        <svg class="w-8 h-8 mr-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
-                        הורד עכשיו - בחינם
-                    </a>
                 </div>
-                
-                <!-- Game Screenshot Area -->
-                <div class="bg-gradient-to-br from-gray-700 to-gray-800 border-4 border-red-700 rounded-lg p-4 shadow-inner">
-                    <div class="aspect-video bg-gradient-to-br from-red-900 via-gray-800 to-black rounded flex items-center justify-center relative overflow-hidden">
-                        <!-- Urban background elements -->
-                        <div class="absolute inset-0 opacity-20">
-                            <div class="absolute top-4 left-4 w-16 h-16 bg-yellow-400 rounded"></div>
-                            <div class="absolute bottom-4 right-4 w-24 h-8 bg-red-600 rounded"></div>
-                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 border-2 border-yellow-500 rounded-full opacity-30"></div>
-                        </div>
-                        <div class="text-center z-10">
-                            <div class="w-40 h-40 bg-gradient-to-br from-red-600 to-red-800 border-4 border-yellow-500 rounded-lg mx-auto mb-6 flex items-center justify-center">
-                                <span class="text-7xl font-black text-yellow-400 drop-shadow-lg">GTA</span>
+                <div class="relative">
+                    <div class="glass-card rounded-[28px] p-6 md:p-8 overflow-hidden">
+                        <div class="relative h-[420px] rounded-3xl overflow-hidden hero-image">
+                            <div class="hero-overlay absolute inset-0"></div>
+                            <div class="absolute inset-0 flex flex-col justify-between p-6">
+                                <div class="flex items-center gap-3 text-sm">
+                                    <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                                    <span class="tracking-[0.3em] uppercase text-slate-200">עיצוב חי</span>
+                                </div>
+                                <div class="space-y-3">
+                                    <h3 class="text-2xl font-bold">"העולם של המותג שלכם מתחיל כאן"</h3>
+                                    <p class="text-sm text-slate-200/80">אנחנו מייצרים חוויות שמדברות דיגיטל, אנושי ולב.</p>
+                                </div>
+                                <div class="flex items-center gap-4 text-xs uppercase tracking-[0.35em] text-slate-300">
+                                    <span>UX STRATEGY</span>
+                                    <span class="w-6 h-px bg-slate-500/60"></span>
+                                    <span>VISUAL FUTURE</span>
+                                    <span class="w-6 h-px bg-slate-500/60"></span>
+                                    <span>IMMERSIVE</span>
+                                </div>
                             </div>
-                            <p class="text-gray-400 text-lg font-bold">סן אנדריאס</p>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-8 -left-8 hidden md:block">
+                        <div class="glass-card rounded-2xl p-4 flex items-center gap-4">
+                            <div class="feature-icon w-12 h-12 rounded-2xl flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-cyan-200">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-3.75a1.125 1.125 0 01-1.125-1.125V17.25M8.25 7.5V5.625c0-.621.504-1.125 1.125-1.125h5.25c.621 0 1.125.504 1.125 1.125V7.5m-8.25 0h9.75M8.25 7.5c-1.243 0-2.25 1.007-2.25 2.25v3c0 1.243 1.007 2.25 2.25 2.25h9.75c1.243 0 2.25-1.007 2.25-2.25v-3c0-1.243-1.007-2.25-2.25-2.25M10.5 11.25h3" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.35em] text-slate-400">כלי פרימיום</p>
+                                <p class="text-sm text-white font-medium">עיצוב בזמן אמת עם צוות הקריאייטיב</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Features - Street Gang Style -->
-        <div class="bg-gradient-to-br from-gray-800 to-gray-900 border-4 border-red-700 rounded-lg p-8 shadow-2xl">
-            <h2 class="text-3xl font-black text-yellow-400 mb-8 text-center tracking-wider drop-shadow-lg">
-                תכונות המשחק
-            </h2>
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="feature-card bg-gradient-to-b from-red-800 to-red-900 border-2 border-yellow-500 rounded-lg p-6 text-center transition-transform duration-200">
-                    <h3 class="font-black text-white mb-3 text-xl">עולם פתוח</h3>
-                    <p class="text-gray-300">גלה 3 ערים עם חופש מלא</p>
+        <section id="services" class="max-w-6xl mx-auto px-6 lg:px-0 py-16">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-10 mb-12">
+                <div class="space-y-3">
+                    <p class="pill inline-flex items-center gap-2 rounded-full px-4 py-1 text-xs font-medium uppercase tracking-[0.3em] text-slate-200">
+                        <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                        שירותים
+                    </p>
+                    <h2 class="text-3xl md:text-4xl font-semibold">ממקפים חזון לכל פיקסל</h2>
+                    <p class="text-slate-300 max-w-2xl text-lg">צוות האמנים, המתכנתים והאסטרטגים שלנו בונה פלטפורמות שמעמיקות את הקשר עם הקהל. הכל מותאם אישית לדנ"א של המותג שלכם.</p>
                 </div>
-                <div class="feature-card bg-gradient-to-b from-red-800 to-red-900 border-2 border-yellow-500 rounded-lg p-6 text-center transition-transform duration-200">
-                    <h3 class="font-black text-white mb-3 text-xl">רכבים</h3>
-                    <p class="text-gray-300">מעל 200 רכבים לנהיגה וגניבה</p>
-                </div>
-                <div class="feature-card bg-gradient-to-b from-red-800 to-red-900 border-2 border-yellow-500 rounded-lg p-6 text-center transition-transform duration-200">
-                    <h3 class="font-black text-white mb-3 text-xl">נשקים</h3>
-                    <p class="text-gray-300">ארסנל עצום של נשקים זמינים</p>
-                </div>
-                <div class="feature-card bg-gradient-to-b from-red-800 to-red-900 border-2 border-yellow-500 rounded-lg p-6 text-center transition-transform duration-200">
-                    <h3 class="font-black text-white mb-3 text-xl">דמות</h3>
-                    <p class="text-gray-300">התאם אישית את המראה והכישורים של CJ</p>
-                </div>
-                <div class="feature-card bg-gradient-to-b from-red-800 to-red-900 border-2 border-yellow-500 rounded-lg p-6 text-center transition-transform duration-200">
-                    <h3 class="font-black text-white mb-3 text-xl">משימות</h3>
-                    <p class="text-gray-300">מעל 100 משימות עלילתיות ופעילויות משניות</p>
-                </div>
-                <div class="feature-card bg-gradient-to-b from-red-800 to-red-900 border-2 border-yellow-500 rounded-lg p-6 text-center transition-transform duration-200">
-                    <h3 class="font-black text-white mb-3 text-xl">מודים</h3>
-                    <p class="text-gray-300">תאימות מלאה למודים מותאמים אישית</p>
+                <div class="flex gap-4 text-sm text-slate-300">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-emerald-400 rounded-full"></span>
+                        חוויות מותאמות
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-indigo-400 rounded-full"></span>
+                        טכנולוגיה מתקדמת
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- Footer - Minimal -->
-    <div class="bg-red-800 border-t-4 border-yellow-500 mt-12 py-6">
-        <div class="max-w-6xl mx-auto px-6 text-center">
-            <p class="text-yellow-400 font-black text-2xl tracking-wider">
-                GRAND THEFT AUTO: SAN ANDREAS
-            </p>
+            <div class="grid gap-8 md:grid-cols-3">
+                <div class="glass-card rounded-3xl p-8 space-y-6">
+                    <div class="feature-icon w-14 h-14 rounded-2xl flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-sky-200">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.633 10.5c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 012.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 00.362-1.81V3A48.667 48.667 0 016.633 10.5zm0 0c-.806 0-1.533.446-2.031 1.08a9.041 9.041 0 01-2.861 2.4C1.018 14.364.39 14.936.087 15.695 0 15.91 0 16.147 0 16.421V21a48.627 48.627 0 006.633-10.5zm10.734-3a9.041 9.041 0 01-2.861 2.4c-.498.634-1.225 1.08-2.031 1.08-.806 0-1.533-.446-2.031-1.08A9.041 9.041 0 018.552 7.5M21 4.5l-2.25 2.25M18.75 6.75L21 9m-2.25-2.25H15" />
+                        </svg>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-2xl font-semibold">מוצר דיגיטלי מלא</h3>
+                        <p class="text-slate-300">עיצוב, פיתוח ותוכן במעטפת אחת. מגיבים לכל מכשיר ומביאים תוצאות עסקיות מדידות.</p>
+                    </div>
+                    <ul class="text-sm space-y-2 text-slate-400">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> אסטרטגיית UX מחקרית</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> תהליכי פיתוח זריזים</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> מדידה וניתוח בזמן אמת</li>
+                    </ul>
+                </div>
+                <div class="glass-card rounded-3xl p-8 space-y-6 border border-indigo-500/50">
+                    <div class="feature-icon w-14 h-14 rounded-2xl flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-indigo-200">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 15l3-3-3-3m9 6l-3-3 3-3m-6 9l3-3m-3 3l-3-3m3 3V6" />
+                        </svg>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-2xl font-semibold">חוויה אינטראקטיבית</h3>
+                        <p class="text-slate-300">חוויה תלת-ממדית, אנימציות מגיבות, מיקרו-אינטראקציות שמספרות סיפור. בנוי להדהים.</p>
+                    </div>
+                    <ul class="text-sm space-y-2 text-slate-400">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> תרחישי משתמש מותאמים</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> שילוב כלים חכמים</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> חוויית אנימציה רספונסיבית</li>
+                    </ul>
+                </div>
+                <div class="glass-card rounded-3xl p-8 space-y-6">
+                    <div class="feature-icon w-14 h-14 rounded-2xl flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-fuchsia-200">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l3 3m6 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-2xl font-semibold">תוכן ותנועה</h3>
+                        <p class="text-slate-300">תסריטים, מיתוג, ויזואליה ואסטרטגיית תוכן שעובדים יד ביד ליצירת נוכחות מרשימה.</p>
+                    </div>
+                    <ul class="text-sm space-y-2 text-slate-400">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span> ספר מותג אינטליגנטי</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span> שפה מילולית וויזואלית אחידה</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span> אופטימיזציה לצמיחה מתמשכת</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="max-w-6xl mx-auto px-6 lg:px-0 py-16">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+                <div>
+                    <p class="pill inline-flex items-center gap-2 rounded-full px-4 py-1 text-xs font-medium uppercase tracking-[0.3em] text-slate-200">
+                        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                        פרויקטים
+                    </p>
+                    <h2 class="text-3xl md:text-4xl font-semibold">תיק עבודות שנראה כמו העתיד</h2>
+                </div>
+                <p class="max-w-2xl text-lg text-slate-300">גלו חוויות שהפכו רעיונות קצה למציאות דיגיטלית. אנחנו מאמינים בשילוב של אומץ טכנולוגי ואסתטיקה מלאת רגש.</p>
+            </div>
+
+            <div class="grid gap-8 md:grid-cols-3">
+                <article class="glass-card rounded-3xl overflow-hidden">
+                    <div class="h-48 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80');"></div>
+                    <div class="p-6 space-y-3">
+                        <div class="text-xs uppercase tracking-[0.4em] text-slate-400">פלטפורמת SaaS</div>
+                        <h3 class="text-xl font-semibold text-white">ערכת ניהול ענן בזמן אמת</h3>
+                        <p class="text-slate-300 text-sm">מערכת בקרה אינטואיטיבית שהצליחה להגדיל את המעורבות ב-64% עם חוויית משתמש קינטית.</p>
+                    </div>
+                </article>
+                <article class="glass-card rounded-3xl overflow-hidden border border-slate-500/40">
+                    <div class="h-48 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=70'); filter: hue-rotate(50deg);"></div>
+                    <div class="p-6 space-y-3">
+                        <div class="text-xs uppercase tracking-[0.4em] text-slate-400">קמפיין חווייתי</div>
+                        <h3 class="text-xl font-semibold text-white">מסע מותג אינטראקטיבי</h3>
+                        <p class="text-slate-300 text-sm">אינטגרציה של מציאות רבודה עם מצבי גלילה מותאמים אישית. חיבור חסר תקדים בין פיזי לדיגיטלי.</p>
+                    </div>
+                </article>
+                <article class="glass-card rounded-3xl overflow-hidden">
+                    <div class="h-48 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80');"></div>
+                    <div class="p-6 space-y-3">
+                        <div class="text-xs uppercase tracking-[0.4em] text-slate-400">חנות חכמה</div>
+                        <h3 class="text-xl font-semibold text-white">איקומרס עם AI מותאם</h3>
+                        <p class="text-slate-300 text-sm">פלטפורמה שזוכרת כל משתמש ויודעת לבנות חווית רכישה אישית. קפיצה של 72% בהמרות.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="clients" class="relative">
+            <div class="max-w-6xl mx-auto px-6 lg:px-0 py-20">
+                <div class="testimonials relative rounded-[36px] glass-card p-10 md:p-16 overflow-hidden">
+                    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+                        <div class="absolute -top-24 -right-16 w-64 h-64 rounded-full bg-gradient-to-br from-indigo-400/40 to-emerald-400/40 blur-3xl"></div>
+                        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-gradient-to-br from-fuchsia-500/30 to-blue-400/30 blur-3xl"></div>
+                    </div>
+                    <div class="relative">
+                        <p class="pill inline-flex items-center gap-2 rounded-full px-4 py-1 text-xs font-medium uppercase tracking-[0.3em] text-slate-200">
+                            <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                            לקוחות מספרים
+                        </p>
+                        <h2 class="text-3xl md:text-4xl font-semibold mb-10">סיפורי הצלחה שהופכים להשראה</h2>
+                        <div class="grid gap-8 md:grid-cols-3">
+                            <div class="space-y-4">
+                                <div class="text-sm text-slate-300">"הצוות הביא את המותג שלנו לחיים עם אנימציות ומיקרו-אינטראקציות שהלקוחות שלנו לא מפסיקים לדבר עליהן."</div>
+                                <div>
+                                    <p class="font-semibold text-white">גילי רון</p>
+                                    <p class="text-xs uppercase tracking-[0.3em] text-slate-400">מנכ"לית | LiftUp</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="text-sm text-slate-300">"הם חשבו על הכל - החל מהמסע הדיגיטלי ועד תמיכה בצוות שלנו. חוויית עבודה חלקה ומלאה בערך."</div>
+                                <div>
+                                    <p class="font-semibold text-white">יניב שלם</p>
+                                    <p class="text-xs uppercase tracking-[0.3em] text-slate-400">VP מוצר | AstroLabs</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="text-sm text-slate-300">"כל פרויקט מרגיש כמו שותפות אמיתית. הם דוחפים לחדשנות בלי לפספס את הפרטים הקטנים."</div>
+                                <div>
+                                    <p class="font-semibold text-white">נועה כהן</p>
+                                    <p class="text-xs uppercase tracking-[0.3em] text-slate-400">מנהלת שיווק | Flowly</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6 text-sm text-slate-300">
+                            <div class="glass-card rounded-2xl px-6 py-4 text-center">CosmicSound</div>
+                            <div class="glass-card rounded-2xl px-6 py-4 text-center">NeonLabs</div>
+                            <div class="glass-card rounded-2xl px-6 py-4 text-center">Shiftspace</div>
+                            <div class="glass-card rounded-2xl px-6 py-4 text-center">Brightline</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="max-w-6xl mx-auto px-6 lg:px-0 py-16">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+                <div>
+                    <p class="pill inline-flex items-center gap-2 rounded-full px-4 py-1 text-xs font-medium uppercase tracking-[0.3em] text-slate-200">
+                        <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+                        מחירים
+                    </p>
+                    <h2 class="text-3xl md:text-4xl font-semibold">בחרו את המסלול שמתאים לכם</h2>
+                </div>
+                <p class="max-w-2xl text-lg text-slate-300">מודל תמחור שקוף גמיש. שילוב בין תוצאה, מהירות והיקף. כל חבילה כוללת צוות קריאייטיב ייעודי וליווי אסטרטגי.</p>
+            </div>
+
+            <div class="grid gap-8 md:grid-cols-3">
+                <div class="glass-card rounded-3xl p-8 space-y-6 pricing-card border border-slate-600/40">
+                    <p class="text-sm uppercase tracking-[0.4em] text-slate-400">Launch</p>
+                    <h3 class="text-3xl font-semibold text-white">₪6,400</h3>
+                    <p class="text-sm text-slate-300">מתאים לסטארט-אפים ועסקים בתחילת הדרך שרוצים לעשות WOW.</p>
+                    <ul class="text-sm space-y-3 text-slate-300">
+                        <li>✓ אסטרטגיית מותג ודיאגנוסטיקה</li>
+                        <li>✓ עיצוב דף נחיתה אינטראקטיבי</li>
+                        <li>✓ חוויית תוכן מותאמת</li>
+                        <li>✓ תמיכה 30 יום לאחר עלייה לאוויר</li>
+                    </ul>
+                    <button class="rounded-full px-6 py-3 text-sm font-semibold border border-slate-500/60 hover:border-slate-200 transition">בואו נתחיל</button>
+                </div>
+                <div class="glass-card rounded-3xl p-8 space-y-6 pricing-card border border-indigo-500/60 relative overflow-hidden">
+                    <span class="absolute top-6 left-6 rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.4em] bg-indigo-500/20 border border-indigo-400/40">הכי פופולרי</span>
+                    <p class="text-sm uppercase tracking-[0.4em] text-indigo-200">Momentum</p>
+                    <h3 class="text-3xl font-semibold text-white">₪12,900</h3>
+                    <p class="text-sm text-slate-300">אידיאלי למותגים שרוצים מערכת דיגיטלית שלמה וחווית משתמש מתקדמת.</p>
+                    <ul class="text-sm space-y-3 text-slate-300">
+                        <li>✓ UX Research & Testing מעמיק</li>
+                        <li>✓ אתר מרובה עמודים עם מיקרו-אינטראקציות</li>
+                        <li>✓ אינטגרציה עם כלי CRM ואוטומציה</li>
+                        <li>✓ תמיכה ותחזוקה 3 חודשים</li>
+                    </ul>
+                    <button class="glow-button rounded-full px-6 py-3 text-sm font-semibold">
+                        <span>שריינו מקום בספר</span>
+                        <span class="inner"></span>
+                    </button>
+                </div>
+                <div class="glass-card rounded-3xl p-8 space-y-6 pricing-card border border-slate-600/40">
+                    <p class="text-sm uppercase tracking-[0.4em] text-slate-400">Visionary</p>
+                    <h3 class="text-3xl font-semibold text-white">₪26,000+</h3>
+                    <p class="text-sm text-slate-300">פרויקטים אייקוניים, פתרונות חוצי פלטפורמות ושיתופי פעולה עתירי דמיון.</p>
+                    <ul class="text-sm space-y-3 text-slate-300">
+                        <li>✓ צוות אסטרטגיה + קריאייטיב מורחב</li>
+                        <li>✓ מוצר דיגיטלי מלא או חוויה היברידית</li>
+                        <li>✓ פיתוח כלים מותאמים</li>
+                        <li>✓ ליווי חצי שנתי כולל אנליזה</li>
+                    </ul>
+                    <button class="rounded-full px-6 py-3 text-sm font-semibold border border-slate-500/60 hover:border-slate-200 transition">נדבר על זה</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="max-w-6xl mx-auto px-6 lg:px-0 py-16">
+            <div class="glass-card rounded-[36px] p-10 md:p-16">
+                <div class="grid gap-12 md:grid-cols-[1.2fr_0.8fr] items-center">
+                    <div class="space-y-6">
+                        <p class="pill inline-flex items-center gap-2 rounded-full px-4 py-1 text-xs font-medium uppercase tracking-[0.3em] text-slate-200">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                            בואו נייצר משהו ענק
+                        </p>
+                        <h2 class="text-3xl md:text-4xl font-semibold">ספרו לנו על הפרויקט הבא שלכם</h2>
+                        <p class="text-lg text-slate-300">נשמח להתחבר לפיצ' חדש, סטארט-אפ עתידי או מותג ותיק שמחפש רענון. יש לנו תהליך שפשוט עובד.</p>
+                        <div class="flex flex-col sm:flex-row gap-6 text-sm text-slate-200">
+                            <div class="flex-1 space-y-2">
+                                <p class="text-xs uppercase tracking-[0.3em] text-slate-400">כתבו לנו</p>
+                                <p class="font-semibold text-white">hello@novapulse.studio</p>
+                            </div>
+                            <div class="flex-1 space-y-2">
+                                <p class="text-xs uppercase tracking-[0.3em] text-slate-400">דברו איתנו</p>
+                                <p class="font-semibold text-white">03-987-4561</p>
+                            </div>
+                            <div class="flex-1 space-y-2">
+                                <p class="text-xs uppercase tracking-[0.3em] text-slate-400">בואו לקפה</p>
+                                <p class="font-semibold text-white">תל אביב, רוטשילד 82</p>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="space-y-6">
+                        <div class="grid gap-4 md:grid-cols-2">
+                            <div>
+                                <label class="text-xs uppercase tracking-[0.3em] text-slate-400">שם מלא</label>
+                                <input type="text" class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/60" placeholder="נועה לוי">
+                            </div>
+                            <div>
+                                <label class="text-xs uppercase tracking-[0.3em] text-slate-400">אימייל</label>
+                                <input type="email" class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/60" placeholder="name@email.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs uppercase tracking-[0.3em] text-slate-400">סוג הפרויקט</label>
+                            <select class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60">
+                                <option class="bg-slate-900" selected>חוויית מוצר דיגיטלית</option>
+                                <option class="bg-slate-900">מיתוג מחדש</option>
+                                <option class="bg-slate-900">קמפיין אינטראקטיבי</option>
+                                <option class="bg-slate-900">תשתית טכנולוגית</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs uppercase tracking-[0.3em] text-slate-400">ספרו לנו על החלום</label>
+                            <textarea rows="4" class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/60" placeholder="אנחנו רוצים ליצור חווית משתמש שמשלבת..." ></textarea>
+                        </div>
+                        <button type="submit" class="glow-button w-full rounded-full px-7 py-3 text-base font-semibold">
+                            <span>שלחו לנו אות</span>
+                            <span class="inner"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-white/10 py-8 text-slate-400 text-sm">
+        <div class="max-w-6xl mx-auto px-6 lg:px-0 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
+            <p>© 2024 NovaPulse Studio. כל הזכויות שמורות.</p>
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:text-white transition">מדיניות פרטיות</a>
+                <a href="#" class="hover:text-white transition">תנאים</a>
+                <a href="#" class="hover:text-white transition">אחריות חברתית</a>
+            </div>
         </div>
-    </div>
+    </footer>
 </body>
 </html>
